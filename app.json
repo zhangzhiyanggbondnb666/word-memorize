@@ -1,0 +1,47 @@
+{
+  "lazyCodeLoading": "requiredComponents",
+  "pages": [
+    "pages/index/index",
+    "pages/learn/learn",
+    "pages/review/review",
+    "pages/settings/settings"
+  ],
+  "subPackages": [
+    {
+      "root": "subpkg-gre",
+      "name": "worddata-gre",
+      "pages": ["pages/_placeholder/_placeholder"]
+    }
+  ],
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["worddata-gre"]
+    }
+  },
+  "window": {
+    "navigationBarBackgroundColor": "#4A90D9",
+    "navigationBarTitleText": "背单词",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5F5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4A90D9",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/images/home.png",
+        "selectedIconPath": "static/images/home-active.png"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置",
+        "iconPath": "static/images/settings.png",
+        "selectedIconPath": "static/images/settings-active.png"
+      }
+    ]
+  }
+}

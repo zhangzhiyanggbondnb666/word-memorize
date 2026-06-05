@@ -1,0 +1,65 @@
+<view class="container">
+  <!-- 每日目标设置 -->
+  <view class="section">
+    <view class="section-title">每日学习目标</view>
+    <view class="card">
+      <view class="setting-item">
+        <text class="setting-label">每日新学单词数</text>
+        <view class="setting-control">
+          <button class="btn-adjust" bindtap="decreaseTarget">-</button>
+          <text class="setting-value">{{dailyTarget}}</text>
+          <button class="btn-adjust" bindtap="increaseTarget">+</button>
+        </view>
+      </view>
+      <view class="setting-hint">建议每天学习 20-50 个单词</view>
+    </view>
+  </view>
+
+  <!-- 学习统计 -->
+  <view class="section">
+    <view class="section-title">学习统计</view>
+    <view class="card">
+      <view class="stat-row">
+        <text class="stat-label">已学单词总数</text>
+        <text class="stat-value">{{totalLearned}}</text>
+      </view>
+      <view class="stat-row">
+        <text class="stat-label">已掌握单词</text>
+        <text class="stat-value">{{mastered}}</text>
+      </view>
+      <view class="stat-row">
+        <text class="stat-label">待复习单词</text>
+        <text class="stat-value">{{pendingReview}}</text>
+      </view>
+      <view class="stat-row">
+        <text class="stat-label">连续学习天数</text>
+        <text class="stat-value">{{streakDays}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 学习历史 -->
+  <view class="section">
+    <view class="section-title">最近学习记录</view>
+    <view class="card history-card">
+      <view class="history-item" wx:for="{{historyList}}" wx:key="date">
+        <text class="history-date">{{item.date}}</text>
+        <view class="history-detail">
+          <text class="history-learned">学: {{item.learned}}</text>
+          <text class="history-reviewed">复: {{item.reviewed}}</text>
+        </view>
+      </view>
+      <view class="empty-history" wx:if="{{historyList.length === 0}}">
+        <text>暂无学习记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据管理 -->
+  <view class="section">
+    <view class="section-title">数据管理</view>
+    <view class="card">
+      <button class="btn-danger" bindtap="resetData">重置所有学习数据</button>
+    </view>
+  </view>
+</view>

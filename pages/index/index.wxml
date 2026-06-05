@@ -1,0 +1,64 @@
+<view class="container">
+  <!-- 今日统计 -->
+  <view class="stats-card card">
+    <view class="stats-title">今日学习</view>
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">{{todayLearned}}</text>
+        <text class="stat-label">已学</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{todayReview}}</text>
+        <text class="stat-label">待复习</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{dailyTarget}}</text>
+        <text class="stat-label">目标</text>
+      </view>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+    </view>
+    <text class="progress-text">今日进度 {{progressPercent}}%</text>
+  </view>
+
+  <!-- 词库选择 -->
+  <view class="section-title">选择词库</view>
+  <view class="book-list">
+    <view
+      class="book-card card {{currentBook === 'ielts' ? 'active' : ''}}"
+      bindtap="selectBook"
+      data-book="ielts"
+    >
+      <view class="book-icon">📘</view>
+      <view class="book-info">
+        <text class="book-name">雅思词汇</text>
+        <text class="book-count">IELTS Vocabulary</text>
+      </view>
+      <view class="book-check" wx:if="{{currentBook === 'ielts'}}">✓</view>
+    </view>
+
+    <view
+      class="book-card card {{currentBook === 'gre' ? 'active' : ''}}"
+      bindtap="selectBook"
+      data-book="gre"
+    >
+      <view class="book-icon">📗</view>
+      <view class="book-info">
+        <text class="book-name">GRE词汇</text>
+        <text class="book-count">GRE Vocabulary</text>
+      </view>
+      <view class="book-check" wx:if="{{currentBook === 'gre'}}">✓</view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-primary btn-start" bindtap="startLearn">
+      开始学习新单词
+    </button>
+    <button class="btn-review" bindtap="startReview" wx:if="{{todayReview > 0}}">
+      复习 {{todayReview}} 个单词
+    </button>
+  </view>
+</view>
